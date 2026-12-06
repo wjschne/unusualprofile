@@ -22,3 +22,6 @@
 README.qmd
 ^vignettes/*_cache$
 ^vignettes/*_freeze$
+^dev$
+^CLAUDE\.md$
+^\.claude$

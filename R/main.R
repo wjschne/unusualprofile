@@ -751,10 +751,10 @@ proportion_round <- function(p, digits = 2) {
     )
   r <- dplyr::if_else(r > 1 & p < 1 & p > 0 & !is.na(p), r, digits)
 
-  p2 <- stringr::str_replace(
-    string = purrr::map2_chr(p, r, formatC, format = "f"),
+  p2 <- sub(
     pattern = "^0\\.",
-    replacement = "."
+    replacement = ".",
+    x = purrr::map2_chr(p, r, formatC, format = "f")
   )
   dplyr::if_else(is.na(p), NA_character_, p2)
 

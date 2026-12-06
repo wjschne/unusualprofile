@@ -1,3 +1,7 @@
+# unusualprofile (development version)
+
+* `proportion_round()`, `proportion2percentile()`, and the `plot()` methods no longer fail when stringr is not installed. `proportion_round()` used `stringr::str_replace()` although stringr was only a suggested package; it now uses base R. Output is unchanged.
+
 # unusualprofile 0.1.4 _2024-02-14_
 
 * Added `zSEE` to output list from `cond_maha`. It contains the standardized standard error of the estimate.
