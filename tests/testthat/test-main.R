@@ -498,6 +498,19 @@ test_that("Propround", {
   )
 })
 
+test_that("Propround has no trailing zero when 1 - p is a power of 10", {
+  # 1 - p has floating-point error that once added a decimal place
+  # (e.g., 0.99999 gave ".999990")
+  expect_equal(
+    proportion_round(c(0.9999, 0.99999, 0.9999999, 0.999999999)),
+    c(".9999", ".99999", ".9999999", ".999999999")
+  )
+  expect_equal(
+    proportion2percentile(c(0.9999, 0.99999)),
+    c("99.99", "99.999")
+  )
+})
+
 test_that("Labeling", {
   expect_equal(
     p2label(pnorm(

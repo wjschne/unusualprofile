@@ -1,6 +1,7 @@
 # unusualprofile (development version)
 
 * `proportion_round()`, `proportion2percentile()`, and the `plot()` methods no longer fail when stringr is not installed. `proportion_round()` used `stringr::str_replace()` although stringr was only a suggested package; it now uses base R. Output is unchanged.
+* `proportion_round()` and `proportion2percentile()` no longer add a trailing zero to some proportions near 1. Floating-point error in `1 - p` added a decimal place, so 0.99999 gave ".999990" (now ".99999"); 0.9999, 0.9999999, and 0.999999999 were affected the same way, and plot labels with these values change accordingly.
 
 # unusualprofile 0.1.4 _2024-02-14_
 

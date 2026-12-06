@@ -741,7 +741,10 @@ proportion_round <- function(p, digits = 2) {
   lower_limit <- 0.95 * 10 ^ (-1 * digits)
   upper_limit <- 1 - lower_limit
 
-  p1 <- dplyr::if_else(p < 0.5, p, 1 - p)
+  # 1 - p carries floating-point error (e.g., 1 - 0.99999 is
+  # 9.99999999995e-06), which can push it just below a power of 10 and add
+  # a spurious decimal place. Rounding to 15 decimals removes the error.
+  p1 <- dplyr::if_else(p < 0.5, p, round(1 - p, 15))
 
   r <-
     dplyr::if_else(
