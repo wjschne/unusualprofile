@@ -118,9 +118,7 @@ that do not need them: \code{dM_dep}, \code{dM_dep_df}, \code{dM_dep_p}, \code{d
 Calculate the conditional Mahalanobis distance for any variables.
 }
 \examples{
-library(unusualprofile)
-library(simstandard)
-
+\dontshow{if (requireNamespace("simstandard", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 m <- "
 Gc =~ 0.85 * Gc1 + 0.68 * Gc2 + 0.8 * Gc3
 Gf =~ 0.8 * Gf1 + 0.9 * Gf2 + 0.8 * Gf3
@@ -141,4 +139,5 @@ cond_maha(data = d_demo,
           R = R_all,
           v_dep = c("Math", "Read"),
           v_ind = c("Gf", "Gs", "Gc"))
+\dontshow{\}) # examplesIf}
 }

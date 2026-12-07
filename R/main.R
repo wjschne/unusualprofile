@@ -89,10 +89,7 @@
 #' that do not need them: `dM_dep`, `dM_dep_df`, `dM_dep_p`, `d_dep`,
 #' `v_dep`, `data`, `mu`, `sigma`, and `label`.
 #'
-#' @examples
-#' library(unusualprofile)
-#' library(simstandard)
-#'
+#' @examplesIf requireNamespace("simstandard", quietly = TRUE)
 #' m <- "
 #' Gc =~ 0.85 * Gc1 + 0.68 * Gc2 + 0.8 * Gc3
 #' Gf =~ 0.8 * Gf1 + 0.9 * Gf2 + 0.8 * Gf3

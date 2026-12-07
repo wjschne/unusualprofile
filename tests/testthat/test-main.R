@@ -1,43 +1,11 @@
-# Make data ----
+# Test data (d, R, R_all, v_dep, v_ind_composites, sim_cases()) come from
+# helper-data.R.
 
-library(testthat)
-library(simstandard)
-library(dplyr)
-library(unusualprofile)
-# lavaan model with three indicators of a latent variable
-model <- "
-X =~ 0.7 * X_1 + 0.5 * X_2 + 0.8 * X_3
-Y =~ 0.7 * Y_1 + 0.5 * Y_2 + 0.8 * Y_3
-Y ~ 0.6 * X
-"
-
-# Randomly generated case
-d <- sim_standardized(
-  model,
-  n = 1,
-  observed = TRUE,
-  latent = TRUE,
-  errors = FALSE,
-  composites = TRUE
-)
-
-# Model-implied correlation matrix
-v_dep <- c("X_1", "X_2", "X_3",
-           "Y_1", "Y_2", "Y_3")
-v_ind_composites <- c("X_Composite", "Y_Composite")
-v_ind <- NULL
-v_all <- c(v_ind, v_ind_composites, v_dep)
-R <- sim_standardized_matrices(model)$Correlations$R_all[v_all,
-                                                         v_all,
-                                                         drop = FALSE]
-
-
-cond_maha(
-  data = d,
-  R = R,
-  v_dep = v_dep,
-  v_ind_composites = v_ind_composites
-)
+test_that("Test correlations match simstandard's model-implied matrix", {
+  skip_if_not_installed("simstandard")
+  R_sim <- simstandard::sim_standardized_matrices(model)$Correlations$R_all
+  expect_equal(R_all, R_sim[rownames(R_all), colnames(R_all)])
+})
 
 # Works  and Input ----
 test_that("Example works", {
@@ -159,7 +127,7 @@ test_that("v_ind, v_ind_composites, and v_dep are in colnames of data", {
 
 
 test_that("v_ind, v_ind_composites, and v_dep are in colnames of R", {
-  d1 <- d %>% mutate(fred = 1)
+  d1 <- dplyr::mutate(d, fred = 1)
 
   expect_error(
     cond_maha(
@@ -242,14 +210,7 @@ test_that("Sample stats need at least 3 rows of data.", {
 
   expect_no_error(
     cond_maha(
-      data = sim_standardized(
-        model,
-        n = 100,
-        observed = TRUE,
-        latent = TRUE,
-        errors = FALSE,
-        composites = TRUE
-      ),
+      data = sim_cases(100),
       R = R,
       v_dep = v_dep,
       v_ind_composites = v_ind_composites,
@@ -259,28 +220,14 @@ test_that("Sample stats need at least 3 rows of data.", {
 
 
   expect_error(plot(cond_maha(
-    data = sim_standardized(
-      model,
-      n = 2,
-      observed = TRUE,
-      latent = TRUE,
-      errors = FALSE,
-      composites = TRUE
-    ),
+    data = sim_cases(2),
     R = R,
     v_dep = v_dep,
     v_ind_composites = v_ind_composites
   )), "Can only plot one case at a time")
 
   expect_error(plot(cond_maha(
-    data = sim_standardized(
-      model,
-      n = 2,
-      observed = TRUE,
-      latent = TRUE,
-      errors = FALSE,
-      composites = TRUE
-    ),
+    data = sim_cases(2),
     R = R,
     v_dep = v_dep
   )), "Can only plot one case at a time")
@@ -337,10 +284,7 @@ test_that("Metric does not matter", {
       v_ind_composites = v_ind_composites
     )$dCM,
     cond_maha(
-      data = d %>% mutate_all(function(x) {
-        x * 15 + 100
-        }
-        ),
+      data = d * 15 + 100,
       R = R,
       v_dep = v_dep,
       v_ind_composites = v_ind_composites,
@@ -357,7 +301,7 @@ test_that("Metric does not matter", {
       v_ind_composites = v_ind_composites
     )$dCM,
     cond_maha(
-      data = d %>% mutate(X_1 = X_1 * 15 + 100),
+      data = dplyr::mutate(d, X_1 = X_1 * 15 + 100),
       R = R,
       v_dep = v_dep,
       v_ind_composites = v_ind_composites,
@@ -377,7 +321,7 @@ test_that("Metric does not matter", {
       v_ind_composites = v_ind_composites
     )$dCM,
     cond_maha(
-      data = d %>% mutate(X_Composite = X_Composite * 15 + 100),
+      data = dplyr::mutate(d, X_Composite = X_Composite * 15 + 100),
       R = R,
       v_dep = v_dep,
       v_ind_composites = v_ind_composites,
@@ -397,7 +341,7 @@ test_that("Metric does not matter", {
       v_ind = c("X_1", "X_2", "X_3"),
     )$dCM,
     cond_maha(
-      data = d %>% mutate(X_3 = X_3 * 15 + 100),
+      data = dplyr::mutate(d, X_3 = X_3 * 15 + 100),
       R = R,
       v_dep = c("Y_1", "Y_2", "Y_3"),
       v_ind = c("X_1", "X_2", "X_3"),
@@ -612,7 +556,7 @@ test_that("mu and sigma names not assigned", {
       v_ind_composites = v_ind_composites
     )$dCM,
     cond_maha(
-      data = d %>% mutate(X_1 = X_1 * 15 + 100),
+      data = dplyr::mutate(d, X_1 = X_1 * 15 + 100),
       R = R,
       v_dep = v_dep,
       v_ind_composites = v_ind_composites,

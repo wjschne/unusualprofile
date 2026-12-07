@@ -124,7 +124,9 @@ default.
 the code builds it, with the names the code uses.
 
 **DOC-3: Examples run.** Packages in Suggests used in examples (e.g.,
-`simstandard`) are named with `pkg::fun()`.
+`simstandard`) are named with `pkg::fun()`, and the example is guarded with
+`@examplesIf requireNamespace("pkg", quietly = TRUE)`. Examples have no
+`library()` calls.
 
 **DOC-4: Non-ASCII characters are written as `\u` escapes in R code**
 (R CMD check warns otherwise). Roxygen comments and vignettes may contain
@@ -150,7 +152,10 @@ the method promises (e.g., the metric of the scores does not change
 `dCM`).
 
 **TEST-3: Suggested packages are skipped when missing**
-(`skip_if_not_installed()`).
+(`skip_if_not_installed()`). Test data are built without them (base R in
+`tests/testthat/helper-data.R`), so that most tests still run; a test that
+compares those data with a suggested package (e.g., simstandard) is the one
+that skips. Test files use `pkg::fun()`, not `library()`.
 
 **TEST-4: Check cadence.** Targeted tests after each change; the full
 `R CMD check --as-cran` before a push or a CRAN submission.
@@ -197,10 +202,15 @@ Resolved on 2026-12-06: 2 (the `cond_maha()` `@return` list now uses the
 names the code returns, in its order, and documents `d_score` and the
 `maha` list) and 3 (`...` in both plot methods documented as not used).
 
+Resolved on 2026-12-06: 5 (the `cond_maha()` example uses `@examplesIf
+requireNamespace("simstandard")` and no `library()` calls) and 6 (the
+tests build their correlation matrix and cases in base R in
+`tests/testthat/helper-data.R`, with one test, skipped without
+simstandard, checking the matrix against
+`simstandard::sim_standardized_matrices()`; recorded under TEST-3).
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
 | 4 | DOC-1 | `p2label()` and `is_singular()` are exported with `@keywords internal` and no examples. | Decide whether they are part of the API; if so, document and give examples; if not, stop exporting them (a NEWS entry under changes). |
-| 5 | DOC-3 | `cond_maha()`'s example starts with `library(unusualprofile)` and `library(simstandard)`; simstandard is in Suggests. | Drop the `library()` calls (the code already uses `simstandard::`) and wrap the example in `if (requireNamespace("simstandard", quietly = TRUE))`. |
-| 6 | TEST-3 | `tests/testthat/test-main.R` calls `library(simstandard)` and `library(dplyr)` at the top, so the tests fail without simstandard. | `skip_if_not_installed("simstandard")` in each test that uses it, and `pkg::fun()` in place of `library()`. |
 | 7 | CODE-4 | `R/main.R` holds every function in one file, and `cond_maha()` is 500 lines with one `# Checks ----` heading. | Split into files by purpose (calculation, print/format methods, plot methods, formatting helpers), in a commit that changes nothing else. |
 | 8 | NEWS-2 | NEWS has no entry for the work since 0.1.4 (Quarto vignettes, figure and doc fixes). | Add entries under the development heading. |
