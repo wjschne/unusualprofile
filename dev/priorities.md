@@ -9,7 +9,7 @@ Last reviewed: 2026-12-05
 - [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Drafted 2026-12-05 with eight open inconsistencies.
 - [x] Move `stringr::str_replace()` out of `proportion_round()` (CONVENTIONS open inconsistency 1). stringr is in Suggests, so the formatting helpers and both plot methods failed without it. Done 2026-12-05 with base `sub()`; stringr stays in Suggests for the vignettes.
 - [x] `proportion_round(0.99999)` returned `".999990"` (a trailing zero; floating-point error put `1 - p` just below 1e-5). Done 2026-12-05: `1 - p` is rounded to 15 decimals before its digits are counted; .9999, .99999, .9999999, and .999999999 were affected, values near 0 were not. Regression test added.
-- [ ] Fix the `cond_maha()` `@return` names (`d_ind_p`, `d_predicted`, `d_deviations`) and document `d_score` (open inconsistency 2)
+- [x] Fix the `cond_maha()` `@return` names (`d_ind_p`, `d_predicted`, `d_deviations`) and document `d_score` (open inconsistency 2; done 2026-12-06, also documents the `maha` list)
 - [ ] Guard Suggests in examples and tests: `simstandard` in the `cond_maha()` example and in `tests/testthat/test-main.R` (open inconsistencies 5 and 6)
 - [ ] Add NEWS entries for the work since 0.1.4 (Quarto vignettes, figure and doc fixes) (open inconsistency 8; the version bump to 0.1.4.9000 and the development heading were done 2026-12-05)
 - [ ] Check `Depends: R (>= 3.1)` against what the Imports now require (e.g., current tidyr, dplyr, and ggplot2 need a much newer R), and raise it to match
@@ -22,7 +22,7 @@ Last reviewed: 2026-12-05
 
 ## Documentation
 
-- [ ] Fix the `...` description of both plot methods (open inconsistency 3)
+- [x] Fix the `...` description of both plot methods (open inconsistency 3; done 2026-12-06)
 - [ ] Decide whether `p2label()` and `is_singular()` are public (open inconsistency 4): document them with examples, or stop exporting them
 - [ ] Describe `score_digits`' default (0 when every `sigma` is at least 10) in the plot methods' help
 - [ ] Fix the comment typo "nonsingluar" in `R/main.R`

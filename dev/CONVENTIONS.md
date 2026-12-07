@@ -193,10 +193,12 @@ Found while drafting this document on 2026-12-05.
 Resolved on 2026-12-05: 1 (`proportion_round()` called
 `stringr::str_replace()` with stringr only in Suggests; now base `sub()`).
 
+Resolved on 2026-12-06: 2 (the `cond_maha()` `@return` list now uses the
+names the code returns, in its order, and documents `d_score` and the
+`maha` list) and 3 (`...` in both plot methods documented as not used).
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 2 | DOC-2 | The `cond_maha()` `@return` list names `d_inp_p`, `d_dep_predicted`, and `d_dep_deviations`, but the code returns `d_ind_p`, `d_predicted`, and `d_deviations`; `d_score` is not documented. | Fix the names and add `d_score`. |
-| 3 | DOC-1 | Both plot methods document `...` as "Arguments passed to print function"; it is not passed anywhere. | Say that `...` is not used. |
 | 4 | DOC-1 | `p2label()` and `is_singular()` are exported with `@keywords internal` and no examples. | Decide whether they are part of the API; if so, document and give examples; if not, stop exporting them (a NEWS entry under changes). |
 | 5 | DOC-3 | `cond_maha()`'s example starts with `library(unusualprofile)` and `library(simstandard)`; simstandard is in Suggests. | Drop the `library()` calls (the code already uses `simstandard::`) and wrap the example in `if (requireNamespace("simstandard", quietly = TRUE))`. |
 | 6 | TEST-3 | `tests/testthat/test-main.R` calls `library(simstandard)` and `library(dplyr)` at the top, so the tests fail without simstandard. | `skip_if_not_installed("simstandard")` in each test that uses it, and `pkg::fun()` in place of `library()`. |

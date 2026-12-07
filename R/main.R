@@ -17,7 +17,8 @@
 #' Only complete cases are used (i.e., no missing values in v_dep, v_ind,
 #' v_ind_composites).
 #' @param label optional tag for labeling output
-#' @return a list with the conditional Mahalanobis distance
+#' @return With independent variables (`v_ind` or `v_ind_composites`), a
+#' list of class `cond_maha` with the conditional Mahalanobis distance:
 #' \itemize{
 #' \item{`dCM` = Conditional Mahalanobis distance}
 #' \item{`dCM_df` = Degrees of freedom for the conditional Mahalanobis distance}
@@ -43,11 +44,11 @@
 #' predicted from the dependent variables}
 #' \item{`data` = data used in the calculations}
 #' \item{`d_ind` = independent variable data}
-#' \item{`d_inp_p` = Assuming normality, cumulative distribution function
+#' \item{`d_ind_p` = Assuming normality, cumulative distribution function
 #' of the independent variables}
 #' \item{`d_dep` = dependent variable data}
-#' \item{`d_dep_predicted` = predicted values of the dependent variables}
-#' \item{`d_dep_deviations = d_dep - d_dep_predicted` (i.e., residuals of
+#' \item{`d_predicted` = predicted values of the dependent variables}
+#' \item{`d_deviations = d_dep - d_predicted` (i.e., residuals of
 #' the dependent variables)}
 #' \item{`d_dep_residuals_z` = standardized residuals of the dependent
 #' variables}
@@ -76,9 +77,17 @@
 #' \item{`sigma` = Variable standard deviations}
 #' \item{`d_person` = Data frame consisting of Mahalanobis distance data for
 #' each person}
+#' \item{`d_score` = Data frame with one row per person and variable (used
+#' by the plot method): `id`, `Role` ("Dependent" or "Independent"),
+#' `Variable`, `Score`, `p`, `cp` and `Predicted` (dependent variables
+#' only), and the variable characteristics from `d_variable`}
 #' \item{`d_variable` = Data frame consisting of variable characteristics}
 #' \item{`label` = label slot}
 #' }
+#'
+#' Without independent variables, a list of class `maha` with the elements
+#' that do not need them: `dM_dep`, `dM_dep_df`, `dM_dep_p`, `d_dep`,
+#' `v_dep`, `data`, `mu`, `sigma`, and `label`.
 #'
 #' @examples
 #' library(unusualprofile)
@@ -801,7 +810,7 @@ proportion2percentile <- function(p,
 #'
 #' @export
 #' @param x The results of the cond_maha function.
-#' @param ... Arguments passed to print function
+#' @param ... Not used.
 #' @param p_tail The proportion of the tail to shade
 #' @param family Font family.
 #' @param score_digits Number of digits to round scores.
@@ -959,7 +968,7 @@ plot.cond_maha <- function(x,
 #'
 #' @export
 #' @param x The results of the cond_maha function.
-#' @param ... Arguments passed to print function
+#' @param ... Not used.
 #' @param p_tail Proportion in violin tail (defaults to 0).
 #' @param family Font family.
 #' @param score_digits Number of digits to round scores.

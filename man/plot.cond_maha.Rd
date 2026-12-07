@@ -15,7 +15,7 @@
 \arguments{
 \item{x}{The results of the cond_maha function.}
 
-\item{...}{Arguments passed to print function}
+\item{...}{Not used.}
 
 \item{p_tail}{The proportion of the tail to shade}
 

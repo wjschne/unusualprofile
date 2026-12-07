@@ -16,7 +16,7 @@ using dependent variables only).}
 \arguments{
 \item{x}{The results of the cond_maha function.}
 
-\item{...}{Arguments passed to print function}
+\item{...}{Not used.}
 
 \item{p_tail}{Proportion in violin tail (defaults to 0).}
 

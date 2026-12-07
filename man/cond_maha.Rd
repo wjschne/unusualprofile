@@ -43,7 +43,8 @@ v_ind_composites).}
 \item{label}{optional tag for labeling output}
 }
 \value{
-a list with the conditional Mahalanobis distance
+With independent variables (\code{v_ind} or \code{v_ind_composites}), a
+list of class \code{cond_maha} with the conditional Mahalanobis distance:
 \itemize{
 \item{\code{dCM} = Conditional Mahalanobis distance}
 \item{\code{dCM_df} = Degrees of freedom for the conditional Mahalanobis distance}
@@ -69,11 +70,11 @@ predicted from the dependent variables (e.g., composite scores)}
 predicted from the dependent variables}
 \item{\code{data} = data used in the calculations}
 \item{\code{d_ind} = independent variable data}
-\item{\code{d_inp_p} = Assuming normality, cumulative distribution function
+\item{\code{d_ind_p} = Assuming normality, cumulative distribution function
 of the independent variables}
 \item{\code{d_dep} = dependent variable data}
-\item{\code{d_dep_predicted} = predicted values of the dependent variables}
-\item{\code{d_dep_deviations = d_dep - d_dep_predicted} (i.e., residuals of
+\item{\code{d_predicted} = predicted values of the dependent variables}
+\item{\code{d_deviations = d_dep - d_predicted} (i.e., residuals of
 the dependent variables)}
 \item{\code{d_dep_residuals_z} = standardized residuals of the dependent
 variables}
@@ -101,9 +102,17 @@ controlling for the independent variables. Returns 0 if \code{X_dep == mu_dep})}
 \item{\code{sigma} = Variable standard deviations}
 \item{\code{d_person} = Data frame consisting of Mahalanobis distance data for
 each person}
+\item{\code{d_score} = Data frame with one row per person and variable (used
+by the plot method): \code{id}, \code{Role} ("Dependent" or "Independent"),
+\code{Variable}, \code{Score}, \code{p}, \code{cp} and \code{Predicted} (dependent variables
+only), and the variable characteristics from \code{d_variable}}
 \item{\code{d_variable} = Data frame consisting of variable characteristics}
 \item{\code{label} = label slot}
 }
+
+Without independent variables, a list of class \code{maha} with the elements
+that do not need them: \code{dM_dep}, \code{dM_dep_df}, \code{dM_dep_p}, \code{d_dep},
+\code{v_dep}, \code{data}, \code{mu}, \code{sigma}, and \code{label}.
 }
 \description{
 Calculate the conditional Mahalanobis distance for any variables.
