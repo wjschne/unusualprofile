@@ -176,7 +176,11 @@ examples, tests, or vignettes are in Suggests, and are checked with
 
 **CODE-4: Each file in `R/` is organized under descriptive headings**,
 written as RStudio sections (`# Heading ----`), with exported functions
-before the internal functions they use.
+before the internal functions they use. Files group functions by purpose:
+`cond_maha.R` (the calculation), `print.R` and `plot.R` (methods for its
+results), and `formatting.R` (helpers for reporting proportions). A commit
+that only moves or reformats code changes nothing else and is listed in
+`.git-blame-ignore-revs`.
 
 ## NEWS
 
@@ -217,6 +221,11 @@ Resolved on 2026-12-06: 8 (NEWS entries for the work between 0.1.4 and
 2026-12-05: Quarto vignettes, the tutorial installed as a vignette, and
 new suggested packages; the rest of that work did not affect users).
 
+Resolved on 2026-12-06: 7 (`R/main.R` split into `R/cond_maha.R`,
+`R/print.R`, `R/plot.R`, and `R/formatting.R` in 30996e7, which changes
+nothing else and is listed in `.git-blame-ignore-revs`).
+
+No inconsistencies are open.
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 7 | CODE-4 | `R/main.R` holds every function in one file, and `cond_maha()` is 500 lines with one `# Checks ----` heading. | Split into files by purpose (calculation, print/format methods, plot methods, formatting helpers), in a commit that changes nothing else. |

@@ -6,7 +6,7 @@ Last reviewed: 2026-12-05
 
 ## Before the next CRAN release
 
-- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Drafted 2026-12-05 with eight open inconsistencies.
+- [ ] Review `dev/CONVENTIONS.md` against the code, and decide or fix its open inconsistencies (every release). Drafted 2026-12-05 with eight open inconsistencies; all eight resolved by 2026-12-06.
 - [x] Move `stringr::str_replace()` out of `proportion_round()` (CONVENTIONS open inconsistency 1). stringr is in Suggests, so the formatting helpers and both plot methods failed without it. Done 2026-12-05 with base `sub()`; stringr stays in Suggests for the vignettes.
 - [x] `proportion_round(0.99999)` returned `".999990"` (a trailing zero; floating-point error put `1 - p` just below 1e-5). Done 2026-12-05: `1 - p` is rounded to 15 decimals before its digits are counted; .9999, .99999, .9999999, and .999999999 were affected, values near 0 were not. Regression test added.
 - [x] Fix the `cond_maha()` `@return` names (`d_ind_p`, `d_predicted`, `d_deviations`) and document `d_score` (open inconsistency 2; done 2026-12-06, also documents the `maha` list)
@@ -26,12 +26,12 @@ Last reviewed: 2026-12-05
 - [x] Fix the `...` description of both plot methods (open inconsistency 3; done 2026-12-06)
 - [x] Decide whether `p2label()` and `is_singular()` are public (open inconsistency 4; decided and done 2026-12-06: `p2label()` public and documented, `is_singular()` internal)
 - [ ] Describe `score_digits`' default (0 when every `sigma` is at least 10) in the plot methods' help
-- [ ] Fix the comment typo "nonsingluar" in `R/main.R`
+- [ ] Fix the comment typo "nonsingluar" in `R/cond_maha.R`
 
 ## Code
 
 - [ ] Add `tests/testthat/test-conventions.R` and mark the rules it checks as *Checked* in `dev/CONVENTIONS.md` (candidates: every exported function has examples, every `@return` element name exists in the output, no Suggests package is called from `R/`)
-- [ ] Split `R/main.R` into files by purpose (open inconsistency 7), in a commit that changes nothing else; list it in `.git-blame-ignore-revs`
+- [x] Split `R/main.R` into files by purpose (open inconsistency 7), in a commit that changes nothing else; list it in `.git-blame-ignore-revs` (done 2026-12-06 in 30996e7)
 - [ ] Add a GitHub Actions workflow for `R CMD check` (`.github/` is empty; `codecov.yml` and `covr` remain from an earlier setup) or remove the leftovers
 
 ## Ideas / backlog

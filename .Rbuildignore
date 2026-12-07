@@ -25,3 +25,4 @@ README.qmd
 ^dev$
 ^CLAUDE\.md$
 ^\.claude$
+^\.git-blame-ignore-revs$
