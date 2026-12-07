@@ -34,7 +34,7 @@ Last reviewed: 2026-12-05
 
 - [ ] Add `tests/testthat/test-conventions.R` and mark the rules it checks as *Checked* in `dev/CONVENTIONS.md` (candidates: every exported function has examples, every `@return` element name exists in the output, no Suggests package is called from `R/`)
 - [x] Split `R/main.R` into files by purpose (open inconsistency 7), in a commit that changes nothing else; list it in `.git-blame-ignore-revs` (done 2026-12-06 in 30996e7)
-- [ ] Add a GitHub Actions workflow for `R CMD check` (`.github/` is empty; `codecov.yml` and `covr` remain from an earlier setup) or remove the leftovers
+- [ ] Add a GitHub Actions workflow for `R CMD check` (`.github/` is empty). The Codecov leftovers from an earlier setup were removed on 2026-12-06: the README badge, `codecov.yml`, `covr` in Suggests, and its `.Rbuildignore` line. Rebuild the pkgdown site so `docs/` drops the badge too.
 
 ## Ideas / backlog
 

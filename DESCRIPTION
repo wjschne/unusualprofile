@@ -34,7 +34,6 @@ Suggests:
     arrowheadr,
     signs,
     bookdown,
-    covr,
     extrafont,
     forcats,
     ggdiagram,

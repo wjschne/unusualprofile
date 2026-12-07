@@ -5,8 +5,6 @@
 <!-- badges: start -->
 
 [![stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
-[![Codecov test
-coverage](https://codecov.io/gh/wjschne/unusualprofile/branch/main/graph/badge.svg)](https://app.codecov.io/gh/wjschne/unusualprofile?branch=main)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/unusualprofile.png)](https://CRAN.R-project.org/package=unusualprofile)
 <!-- badges: end -->
