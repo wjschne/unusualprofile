@@ -34,7 +34,7 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   dev = "ragg_png",
-  dpi = 300,
+  dpi = 96,
   out.height = "100%",
   out.width = "100%",
   fig.width = 7.2916667,
