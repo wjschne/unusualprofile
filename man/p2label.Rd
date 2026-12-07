@@ -2,17 +2,40 @@
 % Please edit documentation in R/main.R
 \name{p2label}
 \alias{p2label}
-\title{Range label associated with probability}
+\title{Descriptive range label associated with a proportion}
 \usage{
 p2label(p)
 }
 \arguments{
-\item{p}{Probability}
+\item{p}{Numeric vector of proportions between 0 and 1. \code{NA} values are
+returned as \code{NA}.}
 }
 \value{
-label string
+A character vector of labels, the same length as \code{p}.
 }
 \description{
-Range label associated with probability
+Converts the proportion of a normal distribution that falls below a score
+(e.g., \code{dCM_p}, or \code{pnorm()} of a z-score) to the descriptive range that
+the score falls in. The ranges are defined on the standard-score metric
+(mean 100, SD 15):
 }
-\keyword{internal}
+\details{
+\tabular{ll}{
+   Standard score \tab Label \cr
+   60 or lower \tab Extremely Low \cr
+   Above 60 to 70 \tab Very Low \cr
+   Above 70 to 80 \tab Low \cr
+   Above 80 to 90 \tab Low Average \cr
+   Above 90 and below 110 \tab Average \cr
+   110 to below 120 \tab High Average \cr
+   120 to below 130 \tab High \cr
+   130 to below 140 \tab Very High \cr
+   140 or higher \tab Extremely High \cr
+}
+}
+\examples{
+p2label(c(0.01, 0.25, 0.5, 0.9, 0.999))
+
+# A standard score of 115
+p2label(pnorm(115, mean = 100, sd = 15))
+}

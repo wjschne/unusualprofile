@@ -23,7 +23,7 @@ Last reviewed: 2026-12-05
 ## Documentation
 
 - [x] Fix the `...` description of both plot methods (open inconsistency 3; done 2026-12-06)
-- [ ] Decide whether `p2label()` and `is_singular()` are public (open inconsistency 4): document them with examples, or stop exporting them
+- [x] Decide whether `p2label()` and `is_singular()` are public (open inconsistency 4; decided and done 2026-12-06: `p2label()` public and documented, `is_singular()` internal)
 - [ ] Describe `score_digits`' default (0 when every `sigma` is at least 10) in the plot methods' help
 - [ ] Fix the comment typo "nonsingluar" in `R/main.R`
 

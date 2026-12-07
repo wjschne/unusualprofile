@@ -1,5 +1,7 @@
 # unusualprofile (development version)
 
+* `is_singular()` is no longer exported. It is a one-line check used inside `cond_maha()` and was marked internal; scripts that call it can use `unusualprofile:::is_singular()` or `det(x) < .Machine$double.eps`.
+* `p2label()` is now documented as a public function, with the standard-score ranges behind each label and examples.
 * `proportion_round()`, `proportion2percentile()`, and the `plot()` methods no longer fail when stringr is not installed. `proportion_round()` used `stringr::str_replace()` although stringr was only a suggested package; it now uses base R. Output is unchanged.
 * `proportion_round()` and `proportion2percentile()` no longer add a trailing zero to some proportions near 1. Floating-point error in `1 - p` added a decimal place, so 0.99999 gave ".999990" (now ".99999"); 0.9999, 0.9999999, and 0.999999999 were affected the same way, and plot labels with these values change accordingly.
 * The `cond_maha()` help page now names the output elements `d_ind_p`, `d_predicted`, and `d_deviations` as the function returns them (it said `d_inp_p`, `d_dep_predicted`, and `d_dep_deviations`), and documents `d_score` and the `maha` list returned when there are no independent variables. The plot methods' help pages no longer say `...` is passed on; it is not used.

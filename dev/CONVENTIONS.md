@@ -209,8 +209,11 @@ tests build their correlation matrix and cases in base R in
 simstandard, checking the matrix against
 `simstandard::sim_standardized_matrices()`; recorded under TEST-3).
 
+Resolved on 2026-12-06: 4 (`p2label()` kept public, with its ranges,
+argument, and examples documented; `is_singular()`, used only inside
+`cond_maha()`, no longer exported).
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
-| 4 | DOC-1 | `p2label()` and `is_singular()` are exported with `@keywords internal` and no examples. | Decide whether they are part of the API; if so, document and give examples; if not, stop exporting them (a NEWS entry under changes). |
 | 7 | CODE-4 | `R/main.R` holds every function in one file, and `cond_maha()` is 500 lines with one `# Checks ----` heading. | Split into files by purpose (calculation, print/format methods, plot methods, formatting helpers), in a commit that changes nothing else. |
 | 8 | NEWS-2 | NEWS has no entry for the work since 0.1.4 (Quarto vignettes, figure and doc fixes). | Add entries under the development heading. |
