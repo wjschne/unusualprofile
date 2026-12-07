@@ -213,7 +213,10 @@ Resolved on 2026-12-06: 4 (`p2label()` kept public, with its ranges,
 argument, and examples documented; `is_singular()`, used only inside
 `cond_maha()`, no longer exported).
 
+Resolved on 2026-12-06: 8 (NEWS entries for the work between 0.1.4 and
+2026-12-05: Quarto vignettes, the tutorial installed as a vignette, and
+new suggested packages; the rest of that work did not affect users).
+
 | # | Rule | Departure | Suggested resolution |
 |---|---|---|---|
 | 7 | CODE-4 | `R/main.R` holds every function in one file, and `cond_maha()` is 500 lines with one `# Checks ----` heading. | Split into files by purpose (calculation, print/format methods, plot methods, formatting helpers), in a commit that changes nothing else. |
-| 8 | NEWS-2 | NEWS has no entry for the work since 0.1.4 (Quarto vignettes, figure and doc fixes). | Add entries under the development heading. |
