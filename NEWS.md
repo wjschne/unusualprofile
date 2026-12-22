@@ -7,7 +7,7 @@
 * The `cond_maha()` help page now names the output elements `d_ind_p`, `d_predicted`, and `d_deviations` as the function returns them (it said `d_inp_p`, `d_dep_predicted`, and `d_dep_deviations`), and documents `d_score` and the `maha` list returned when there are no independent variables. The plot methods' help pages no longer say `...` is passed on; it is not used.
 * The `cond_maha()` example and the tests no longer fail when simstandard (a suggested package) is not installed. The example runs only when simstandard is available, and the tests build their data in base R.
 * The vignettes are now Quarto documents, with a table of contents and numbered, cross-referenced figures and tables. The tutorial, *Introduction to the unusualprofile package*, is now installed as a vignette (`vignette("tutorial_unusualprofile", package = "unusualprofile")`); before, it was only on the package website. Its path diagrams are drawn with ggdiagram, and its figures are rendered at 96 dpi (they were 300 dpi), which cuts its size from 13 MB to under 4 MB.
-* New suggested packages for the vignettes: arrowheadr, ggdiagram, quarto, and signs.
+* New suggested packages for the vignettes: arrowheadr, ggdiagram, quarto, and signs. bookdown, extrafont, lifecycle, roxygen2, and sysfonts are no longer suggested, because nothing in the package uses them.
 * unusualprofile now requires R 4.1.0 or later (it said R 3.1). Current versions of dplyr, ggplot2, purrr, and tidyr already need R 4.1, so the old requirement could not be met.
 
 # unusualprofile 0.1.4 _2024-02-14_
