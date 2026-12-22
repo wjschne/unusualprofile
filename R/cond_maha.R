@@ -351,7 +351,7 @@ cond_maha <- function(data,
   # Select covariance among dependent variables
   Ryy <- R[v_dep, v_dep, drop = FALSE]
 
-  # Make sure dependent covariance is nonsingluar
+  # Make sure dependent covariance is nonsingular
   if (is_singular(Ryy)) {
     stop(
       paste0(
@@ -390,7 +390,7 @@ cond_maha <- function(data,
     Rxy <- R[v_ind, v_dep, drop = FALSE]
     Ryx <- R[v_dep, v_ind, drop = FALSE]
 
-    # Make sure independent covariance is nonsingluar
+    # Make sure independent covariance is nonsingular
     if (is_singular(Rxx)) {
       stop(
         paste0(

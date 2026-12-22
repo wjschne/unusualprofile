@@ -7,7 +7,9 @@
 #' @param ... Not used.
 #' @param p_tail The proportion of the tail to shade
 #' @param family Font family.
-#' @param score_digits Number of digits to round scores.
+#' @param score_digits Number of decimal places shown in the score labels. By
+#'   default, 0 if every standard deviation in `sigma` is at least 10 (e.g.,
+#'   index scores or T scores), and 2 otherwise (e.g., z-scores).
 #' @importFrom rlang .data
 #' @return A ggplot2-object
 plot.cond_maha <- function(x,
@@ -165,7 +167,9 @@ plot.cond_maha <- function(x,
 #' @param ... Not used.
 #' @param p_tail Proportion in violin tail (defaults to 0).
 #' @param family Font family.
-#' @param score_digits Number of digits to round scores.
+#' @param score_digits Number of decimal places shown in the score labels. By
+#'   default, 0 if every standard deviation in `sigma` is at least 10 (e.g.,
+#'   index scores or T scores), and 2 otherwise (e.g., z-scores).
 #' @importFrom rlang .data
 #' @return A ggplot2-object
 plot.maha <- function(x,

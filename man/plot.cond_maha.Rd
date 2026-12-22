@@ -21,7 +21,9 @@
 
 \item{family}{Font family.}
 
-\item{score_digits}{Number of digits to round scores.}
+\item{score_digits}{Number of decimal places shown in the score labels. By
+default, 0 if every standard deviation in \code{sigma} is at least 10 (e.g.,
+index scores or T scores), and 2 otherwise (e.g., z-scores).}
 }
 \value{
 A ggplot2-object

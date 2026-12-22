@@ -27,8 +27,8 @@ Last reviewed: 2026-12-05
 
 - [x] Fix the `...` description of both plot methods (open inconsistency 3; done 2026-12-06)
 - [x] Decide whether `p2label()` and `is_singular()` are public (open inconsistency 4; decided and done 2026-12-06: `p2label()` public and documented, `is_singular()` internal)
-- [ ] Describe `score_digits`' default (0 when every `sigma` is at least 10) in the plot methods' help
-- [ ] Fix the comment typo "nonsingluar" in `R/cond_maha.R`
+- [x] Describe `score_digits`' default (0 when every `sigma` is at least 10) in the plot methods' help (done 2026-12-22)
+- [x] Fix the comment typo "nonsingluar" in `R/cond_maha.R` (done 2026-12-22; it was in two comments)
 
 ## Code
 
