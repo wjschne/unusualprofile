@@ -20,7 +20,9 @@ Last reviewed: 2026-12-05
 - [x] Prune Suggests to what the vignettes, examples, and tests use. Done 2026-12-22: removed `bookdown`, `extrafont`, `lifecycle`, `roxygen2`, and `sysfonts` (unused; `lifecycle` was only a README badge link and `sysfonts` only a commented-out line). Kept `kableExtra` (tutorial tables), `ragg` (the vignettes' graphics device), and `rmarkdown` (Quarto needs it to run R code). Checked with `_R_CHECK_SUGGESTS_ONLY_=true`, so only declared packages were visible: 0 errors, 0 warnings, 1 NOTE (development version number).
 - [ ] Run `R CMD check --as-cran` locally with 0 errors, 0 warnings, and 0 notes, then win-builder (release and devel) and R-hub
 - [x] Run `spelling::spell_check_package()` and `urlchecker::url_check()` (repeat just before submission). Done 2026-12-22: all URLs are correct; the only words flagged were package names in NEWS.md, now in `inst/WORDLIST`. `spell_check_package()` reads the `.qmd` vignettes but cannot catch doubled words; a search for them found four, three in the tutorial and one in NEWS.md, now fixed along with two slips in the README.
-- [ ] Rebuild the pkgdown site and the frozen vignettes
+- [x] Rebuild the pkgdown site and the frozen vignettes. Done 2026-12-22. Since then, GitHub Actions (`.github/workflows/pkgdown.yaml`) builds the site on every push to `main` and deploys it to the `gh-pages` branch, so `docs/` is no longer tracked. The workflow installs Quarto for the vignettes and uses `clean: true` so that pages for removed functions (e.g., `is_singular`) go away. `CLAUDE.md` lives in `.claude/`, because pkgdown turns every top-level `.md` file into a page. The frozen vignettes are still rendered locally: re-render them at release with the development version installed, because they call `library(unusualprofile)`.
+- [ ] Confirm that the first pkgdown workflow run succeeds after the push, and that the live site has no Codecov badge or `is_singular` page
+- [ ] Add alt text to the README's example plot (`README-example-1.png`); pkgdown reports it as missing
 - [ ] Update `cran-comments.md` (its test environments are from 0.1.4)
 
 ## Documentation
@@ -34,7 +36,7 @@ Last reviewed: 2026-12-05
 
 - [ ] Add `tests/testthat/test-conventions.R` and mark the rules it checks as *Checked* in `dev/CONVENTIONS.md` (candidates: every exported function has examples, every `@return` element name exists in the output, no Suggests package is called from `R/`)
 - [x] Split `R/main.R` into files by purpose (open inconsistency 7), in a commit that changes nothing else; list it in `.git-blame-ignore-revs` (done 2026-12-06 in 30996e7)
-- [ ] Add a GitHub Actions workflow for `R CMD check` (`.github/` is empty). The Codecov leftovers from an earlier setup were removed on 2026-12-06: the README badge, `codecov.yml`, `covr` in Suggests, and its `.Rbuildignore` line. Rebuild the pkgdown site so `docs/` drops the badge too.
+- [ ] Add a GitHub Actions workflow for `R CMD check` (only the pkgdown workflow exists so far). The Codecov leftovers from an earlier setup were removed on 2026-12-06: the README badge, `codecov.yml`, `covr` in Suggests, and its `.Rbuildignore` line. The rebuilt site (2026-12-22) no longer shows the badge.
 
 ## Ideas / backlog
 
