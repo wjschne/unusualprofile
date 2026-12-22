@@ -780,7 +780,7 @@ plot(cm)
 
 In @fig-cond-maha, we can see that the profile is more unusual than `r round(100*cm$dCM_p, 2)`% of profiles with the same elevation (i.e., a composite score of *z* = `r round(d$X_Composite, 2)`). The conditional Mahalanobis distance of the dependent variables is `r round(cm$dCM, 2)`, which is a `r round(100 * cm$distance_reduction)`% smaller than the unconditional Mahalanobis distance of the dependent variables `r round(cm$dM_dep, 2)`.
 
-Note that the Mahalanobis distance of the independent variable is `r round(cm$dM_ind, 2)`. When added, the squared conditional Mahalanobis distance and the squared Mahalanobis distance of the independent variable equal the squared unconditional unconditional Mahalanobis distance of the dependent variables (within rounding error).
+Note that the Mahalanobis distance of the independent variable is `r round(cm$dM_ind, 2)`. When added, the squared conditional Mahalanobis distance and the squared Mahalanobis distance of the independent variable equal the squared unconditional Mahalanobis distance of the dependent variables (within rounding error).
 
 $$\begin{align*}
 `r round(cm$dCM, 2)`^2 + `r round(cm$dM_ind, 2)`^2 &= `r round(cm$dM_dep, 2)`^2 \\
@@ -791,7 +791,7 @@ It is not a coincidence that this relationship resembles the Pythagorean theorem
 
 ## View Complete Output of `cond_maha` Function
 
-By default, the `cond_maha` function prints just the the most important information.
+By default, the `cond_maha` function prints just the most important information.
 
 If you would like to see everything in the output of the `cond_maha` function, you can use the `View` or  `str` function to see the entire list.
 
@@ -1333,7 +1333,7 @@ cond_maha(
 
 ## Factor-score model
 
-Factor scores can be calculated calculated using Thurstone's method [@thurstone1935vectors]:
+Factor scores can be calculated using Thurstone's method [@thurstone1935vectors]:
 
 $$\hat{F}= R_{FF}\Lambda_{FX} R_{XX}^{-1}X=R_{FX}R_{XX}^{-1}X$$
 

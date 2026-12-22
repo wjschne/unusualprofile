@@ -38,7 +38,7 @@ remotes::install_github("wjschne/unusualprofile")
 
 To use the unusualprofile package, one needs to know the correlations, means, and standard deviations among a set of continuous variables and at least one row of data from that set of variables.
 
-Suppose we have set of variables that have the following relationships:
+Suppose we have a set of variables that have the following relationships:
 
 ![Multivariate normal model](man/figures/rm_model.svg)
 
@@ -62,7 +62,7 @@ R_example
 
 ## Using the `cond_maha` function
 
-We can specify the correlations (`R`), means (`mu`), standard deviations (`sigma`). independent variables (`v_ind`), and dependent variables (`v_dep`). In this case, the independent variables are composite scores summarizing the dependent variables.
+We can specify the correlations (`R`), means (`mu`), standard deviations (`sigma`), independent variables (`v_ind`), and dependent variables (`v_dep`). In this case, the independent variables are composite scores summarizing the dependent variables.
 
 ```{r example, dev='ragg_png', dpi=300}
 # Conditional Mahalanobis distance

@@ -19,7 +19,7 @@ Last reviewed: 2026-12-05
 - [ ] `R CMD check --as-cran` (2026-12-06, R 4.6.2 on Windows): 0 errors, 0 warnings, 1 NOTE ("Version contains large components (0.1.4.9000)", which goes away at release). Tests, examples, both vignettes, and the PDF and HTML manuals pass. Rechecked after the vignette size fix (2.7 min, vignettes re-built in 44 s): same result, and the installed size check is now OK. Still to do before release: win-builder (release and devel) and R-hub.
 - [x] Prune Suggests to what the vignettes, examples, and tests use. Done 2026-12-22: removed `bookdown`, `extrafont`, `lifecycle`, `roxygen2`, and `sysfonts` (unused; `lifecycle` was only a README badge link and `sysfonts` only a commented-out line). Kept `kableExtra` (tutorial tables), `ragg` (the vignettes' graphics device), and `rmarkdown` (Quarto needs it to run R code). Checked with `_R_CHECK_SUGGESTS_ONLY_=true`, so only declared packages were visible: 0 errors, 0 warnings, 1 NOTE (development version number).
 - [ ] Run `R CMD check --as-cran` locally with 0 errors, 0 warnings, and 0 notes, then win-builder (release and devel) and R-hub
-- [ ] Run `spelling::spell_check_package()` and `urlchecker::url_check()`
+- [x] Run `spelling::spell_check_package()` and `urlchecker::url_check()` (repeat just before submission). Done 2026-12-22: all URLs are correct; the only words flagged were package names in NEWS.md, now in `inst/WORDLIST`. `spell_check_package()` reads the `.qmd` vignettes but cannot catch doubled words; a search for them found four, three in the tutorial and one in NEWS.md, now fixed along with two slips in the README.
 - [ ] Rebuild the pkgdown site and the frozen vignettes
 - [ ] Update `cran-comments.md` (its test environments are from 0.1.4)
 
